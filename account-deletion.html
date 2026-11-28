@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Delete your account · Book Warehouse</title><link rel="stylesheet" href="account-pages.css"></head>
+<body><main>
+<a href="./">Book Warehouse</a>
+<h1>Request account and data deletion</h1>
+<p lang="bn">Book Warehouse অ্যাকাউন্ট ও সংশ্লিষ্ট তথ্য মুছে ফেলার অনুরোধ</p>
+<p>This page is for the Book Warehouse Android app and website. You can submit a request here without reinstalling the app. Sign in with the same Google account to identify your Book Warehouse account.</p>
+<section><h2>What your request covers</h2><p>Your Book Warehouse sign-in record, reader profile, optional WhatsApp contact, borrowing and activity records, credit wallet, payment requests, and book-access licenses associated with your account. This does not delete your Google account or files you exported to a destination you control.</p>
+<p><strong>Submitting a request does not immediately delete your account.</strong> The request is saved for administrator review. You may lose purchased reading access when deletion is completed. No automatic deletion time or retention exception has been established yet; these details require operator confirmation. Do not send passwords, payment credentials, or identity documents.</p></section>
+<section aria-labelledby="request-title"><h2 id="request-title">Submit your request</h2>
+<p id="identity">Checking sign-in…</p><button id="sign-in" hidden>Sign in with Google</button><button id="sign-out" hidden>Sign out</button>
+<form id="request-form" hidden><label><input id="confirm" type="checkbox" required> I request deletion of my Book Warehouse account and associated data, including my book-access licenses.</label><button id="submit" type="submit">Send deletion request</button></form>
+<p id="feedback" role="status" aria-live="polite"></p><p id="receipt"></p>
+<noscript><p>JavaScript is needed to sign in and save a request. No request is submitted while JavaScript is disabled.</p></noscript>
+</section>
+<section id="admin" hidden><h2>Administrator request inbox</h2><p>Saved requests require manual fulfillment. This inbox cannot delete accounts or mark requests complete. Use the reviewed fulfillment procedure before changing request status through a trusted administrative tool.</p><button id="refresh-inbox">Refresh inbox</button><div id="inbox"></div></section>
+<p>If you cannot sign in, email <a href="mailto:sushenbiswasaga@gmail.com?subject=Book%20Warehouse%20account%20deletion">sushenbiswasaga@gmail.com</a> with the Google email used for Book Warehouse and your request to delete your account and associated data. Ownership verification may be required. Do not send passwords or payment credentials. <a href="privacy.html">Privacy Policy</a></p>
+</main><script type="module" src="account-deletion.js"></script></body></html>

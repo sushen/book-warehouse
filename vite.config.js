@@ -32,11 +32,15 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: pagesBuild ? {
+        privacy: resolve(import.meta.dirname, 'privacy.html'),
+        accountDeletion: resolve(import.meta.dirname, 'account-deletion.html'),
         demo: resolve(import.meta.dirname, 'index.html'),
         spark: resolve(import.meta.dirname, 'spark.html'),
         admin: resolve(import.meta.dirname, 'admin.html'),
         protectedReader: resolve(import.meta.dirname, 'protected.html')
       } : {
+        privacy: resolve(import.meta.dirname, 'privacy.html'),
+        accountDeletion: resolve(import.meta.dirname, 'account-deletion.html'),
         demo: resolve(import.meta.dirname, 'index.html'),
         emulator: resolve(import.meta.dirname, 'shared.html'),
         staging: resolve(import.meta.dirname, 'staging.html'),

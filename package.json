@@ -15,7 +15,7 @@
     "test:protected-topups": "node --test tests/protected-topups.test.cjs",
     "test:protected-catalogue": "node --test tests/protected-catalogue.test.cjs",
     "test:focused-reader": "node --test tests/focused-book-reader.test.cjs",
-    "test:firebase-rules": "node --test tests/firebase-credit-store.test.cjs"
+    "test:firebase-rules": "node --test tests/firebase-credit-store.test.cjs tests/account-deletion-rules.test.cjs"
   },
   "dependencies": {
     "firebase": "^12.0.0"

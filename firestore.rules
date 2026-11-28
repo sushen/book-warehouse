@@ -137,6 +137,18 @@ service cloud.firestore {
         existsAfter(/databases/$(database)/documents/editions/$(request.resource.data.editionId)) &&
         existsAfter(/databases/$(database)/documents/libraries/$(request.resource.data.libraryId));
     }
+    match /accountDeletionRequests/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || supervisor());
+      allow list: if supervisor();
+      allow create: if signedIn() && request.auth.uid == uid &&
+        request.resource.data.keys().hasAll(['uid','status','scope','source','requestedAt']) &&
+        request.resource.data.keys().hasOnly(['uid','status','scope','source','requestedAt']) &&
+        request.resource.data.uid == uid && request.resource.data.status == 'requested' &&
+        request.resource.data.scope == 'account-and-associated-data' &&
+        request.resource.data.source in ['web','android'] && request.resource.data.requestedAt == request.time;
+      // Fulfillment is privileged server-side work, never a client assertion.
+      allow update, delete: if false;
+    }
     match /accounts/{uid} {
       allow get: if (signedIn() && request.auth.uid == uid) || admin();
       allow create: if signedIn() && request.auth.uid == uid &&
@@ -228,6 +240,15 @@ service cloud.firestore {
          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','readerUrl','updatedAt']) &&
           ((resource.data.status == 'uploading' && request.resource.data.status == 'draft') ||
            (resource.data.status == 'draft' && request.resource.data.status == 'published'))));
+    }
+    match /protectedPublishingOperations/{id} {
+      allow get: if digitalAdmin();
+      allow create: if digitalAdmin() && request.resource.data.uid == request.auth.uid &&
+        request.resource.data.sha256 is string && request.resource.data.sha256.matches('^[a-f0-9]{64}$') &&
+        request.resource.data.bookId is string && request.resource.data.fileId is string && request.resource.data.folderId is string &&
+        request.resource.data.createdAt == request.time && request.resource.data.priceCredits is int && request.resource.data.priceCredits > 0 && request.resource.data.priceCredits <= 1000000 &&
+        validName(request.resource.data.title) && validName(request.resource.data.author) &&
+        request.resource.data.ownershipClaim is string && request.resource.data.ownershipClaim.size() > 0 && request.resource.data.ownershipClaim.size() <= 2000;
     }
     function hasBookLicense(bookId) {
       let book = get(/databases/$(database)/documents/digitalBooks/$(bookId)).data;
